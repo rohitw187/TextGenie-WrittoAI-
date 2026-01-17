@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextGenie Icon Fixes Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3em;
+            margin-bottom: 50px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .before {
+            border: 3px solid #dc3545;
+        }
+
+        .after {
+            border: 3px solid #28a745;
+        }
+
+        .before h2 {
+            color: #dc3545;
+        }
+
+        .after h2 {
+            color: #28a745;
+        }
+
+        .preview-section {
+            margin: 30px 0;
+        }
+
+        .preview-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .header-demo {
+            background: linear-gradient(125deg, #102783, #1d4ed8 45%, #60a5fa);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .header-demo h1 {
+            font-size: 2em;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-demo p {
+            margin-top: 10px;
+            opacity: 0.85;
+        }
+
+        .header-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .password-demo {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .password-demo label {
+            display: block;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .api-key-input {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .api-key-input input {
+            width: 100%;
+            padding: 14px 50px 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+
+        .api-key-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            border-radius: 6px;
+        }
+
+        .toggle-password:hover {
+            background: #e5e7eb;
+            color: #667eea;
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .emoji-icon {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #6b7280;
+        }
+
+        .help-text a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .feature-list {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .feature-list h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .feature-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-list li::before {
+            content: "✅";
+            font-size: 1.5em;
+        }
+
+        .instructions {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 30px;
+        }
+
+        .instructions h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 2;
+            font-size: 1.1em;
+        }
+
+        .instructions code {
+            background: #f8f9fa;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ TextGenie Icon Fixes</h1>
+        <p class="subtitle">Before & After Comparison</p>
+
+        <div class="comparison-grid">
+            <!-- BEFORE: Header Icon -->
+            <div class="card before">
+                <h2>❌ BEFORE - Header Icon</h2>
+                <div class="preview-section">
+                    <h3>Emoji Sparkle (Inconsistent)</h3>
+                    <div class="header-demo">
+                        <h1>✨ TextGenie - Settings</h1>
+                        <p>Configure your magical text assistant</p>
+                    </div>
+                    <p style="margin-top: 15px; color: #dc3545; font-size: 0.9em;">
+                        ⚠️ Emoji doesn't render consistently across browsers/systems
+                    </p>
+                </div>
+            </div>
+
+            <!-- AFTER: Header Icon -->
+            <div class="card after">
+                <h2>✅ AFTER - Header Icon</h2>
+                <div class="preview-section">
+                    <h3>Professional SVG Icon</h3>
+                    <div class="header-demo">
+                        <h1>
+                            <svg class="header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" fill="#ffd700" stroke="#fff" stroke-width="0.5"/>
+                                <circle cx="12" cy="10" r="1.5" fill="#fff"/>
+                                <path d="M18 4L18.5 6.5L21 7L18.5 7.5L18 10L17.5 7.5L15 7L17.5 6.5L18 4Z" fill="#ffd700" opacity="0.7"/>
+                            </svg>
+                            TextGenie - Settings
+                        </h1>
+                        <p>Configure your magical text assistant to work the way you want.</p>
+                    </div>
+                    <p style="margin-top: 15px; color: #28a745; font-size: 0.9em;">
+                        ✅ Consistent SVG renders perfectly everywhere!
+                    </p>
+                </div>
+            </div>
+
+            <!-- BEFORE: Eye Icon -->
+            <div class="card before">
+                <h2>❌ BEFORE - Password Toggle</h2>
+                <div class="preview-section">
+                    <h3>Emoji Eye Icons</h3>
+                    <div class="password-demo">
+                        <label>Google Gemini API key *</label>
+                        <div class="api-key-input">
+                            <input type="password" placeholder="Enter your Gemini API key">
+                            <button class="toggle-password" type="button">
+                                <span class="emoji-icon">👁️</span>
+                            </button>
+                        </div>
+                        <div class="help-text">
+                            Get your free API key from <a href="#">Google AI Studio</a>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; color: #dc3545; font-size: 0.9em;">
+                        ⚠️ Emoji 👁️ and 🙈 look unprofessional<br>
+                        ⚠️ Wrong API name (says Gemini, uses GROQ)
+                    </p>
+                </div>
+            </div>
+
+            <!-- AFTER: Eye Icon -->
+            <div class="card after">
+                <h2>✅ AFTER - Password Toggle</h2>
+                <div class="preview-section">
+                    <h3>Professional SVG Eye Icon</h3>
+                    <div class="password-demo">
+                        <label>GROQ API KEY *</label>
+                        <div class="api-key-input">
+                            <input type="password" id="demo-pass" placeholder="Enter your GROQ API key (starts with gsk_...)">
+                            <button class="toggle-password" type="button" onclick="toggleDemo()">
+                                <svg id="eye-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 5C7 5 2.73 8.11 1 12.5C2.73 16.89 7 20 12 20C17 20 21.27 16.89 23 12.5C21.27 8.11 17 5 12 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12.5" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="help-text">
+                            Get your free API key from <a href="https://console.groq.com/keys" target="_blank">GROQ Console</a>. Your key is stored locally and never shared.
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; color: #28a745; font-size: 0.9em;">
+                        ✅ Clean SVG icon with hover effect<br>
+                        ✅ Changes to slashed eye when clicked<br>
+                        ✅ Correct API labeling (GROQ)
+                    </p>
+                    <p style="margin-top: 10px; text-align: center; color: #667eea; font-weight: bold;">
+                        👆 Try clicking the eye icon above!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-list full-width">
+            <h2>✨ What Was Improved</h2>
+            <ul>
+                <li><strong>Professional SVG Icons:</strong> Replaced emoji with scalable vector graphics</li>
+                <li><strong>Consistent Rendering:</strong> Icons look the same on all browsers and operating systems</li>
+                <li><strong>Interactive Feedback:</strong> Eye icon changes state and has hover effects</li>
+                <li><strong>Correct Branding:</strong> Changed "Google Gemini" to "GROQ" to match actual API</li>
+                <li><strong>Better UX:</strong> Smooth transitions and visual feedback on interactions</li>
+                <li><strong>Accessibility:</strong> Added proper aria-labels for screen readers</li>
+                <li><strong>Retina Ready:</strong> SVG icons are crisp on high-DPI displays</li>
+                <li><strong>Branded Design:</strong> Custom sparkle logo represents TextGenie's magic</li>
+            </ul>
+        </div>
+
+        <div class="instructions full-width">
+            <h2>🚀 How to Apply These Changes</h2>
+            <ol>
+                <li>Open Chrome and go to <code>chrome://extensions/</code></li>
+                <li>Find <strong>TextGenie</strong> extension</li>
+                <li>Click the <strong>RELOAD</strong> button (🔄)</li>
+                <li>Right-click the extension icon → Click <strong>Options</strong></li>
+                <li>See the new sparkle icon in header ✨</li>
+                <li>Click the eye icon to test password visibility toggle 👁️</li>
+                <li>Notice the correct "GROQ API KEY" label</li>
+                <li>Enjoy your professional icons! 🎉</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function toggleDemo() {
+            const input = document.getElementById('demo-pass');
+            const svg = document.getElementById('eye-svg');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                // Show slashed eye
+                svg.innerHTML = `
+                    <path d="M3 3L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10.5 10.7C10.1 11.1 9.9 11.7 9.9 12.3C9.9 13.5 10.9 14.5 12.1 14.5C12.7 14.5 13.2 14.3 13.6 13.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6.6 6.6C4.3 8.2 2.5 10.6 1.6 13C3.3 17.4 7.5 20.5 12.4 20.5C14.3 20.5 16.1 20 17.6 19.1M19.5 16.2C21.1 14.6 22.4 12.4 23 10C21.3 5.6 17.1 2.5 12.2 2.5C11.1 2.5 10 2.7 9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                `;
+            } else {
+                input.type = 'password';
+                // Show regular eye
+                svg.innerHTML = `
+                    <path d="M12 5C7 5 2.73 8.11 1 12.5C2.73 16.89 7 20 12 20C17 20 21.27 16.89 23 12.5C21.27 8.11 17 5 12 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12.5" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

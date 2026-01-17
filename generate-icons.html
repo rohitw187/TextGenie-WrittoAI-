@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextGenie Icon Generator</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+            text-align: center;
+        }
+        h1 { color: #10b981; }
+        .preview {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .icon-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .icon-box p {
+            margin: 10px 0 0;
+            font-weight: 600;
+            color: #666;
+        }
+        canvas {
+            border-radius: 8px;
+        }
+        button {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        .instructions {
+            background: #ecfdf5;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: left;
+        }
+        .instructions h3 { color: #10b981; margin-top: 0; }
+        .instructions ol { padding-left: 20px; }
+        .instructions li { margin: 8px 0; }
+        .main-preview {
+            width: 128px;
+            height: 128px;
+            margin: 20px auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>📝 TextGenie Icon Generator</h1>
+    
+    <div class="main-preview" id="mainPreview"></div>
+    
+    <div class="preview" id="preview"></div>
+    
+    <button onclick="downloadAll()">📥 Download All Icons</button>
+    
+    <div class="instructions">
+        <h3>📋 Instructions</h3>
+        <ol>
+            <li>Click "Download All Icons" to save all PNG files</li>
+            <li>Move the downloaded icons to the <code>icons/</code> folder</li>
+            <li>Replace the existing icon files</li>
+            <li>Reload the extension in <code>chrome://extensions/</code></li>
+        </ol>
+    </div>
+
+    <script>
+        const sizes = [16, 32, 48, 64, 128];
+        const svgContent = `<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#10b981"/>
+              <stop offset="100%" style="stop-color:#059669"/>
+            </linearGradient>
+          </defs>
+          <!-- Background Circle -->
+          <circle cx="64" cy="64" r="60" fill="url(#bgGrad)"/>
+          <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          
+          <!-- Document/Page -->
+          <rect x="28" y="20" width="56" height="76" rx="8" fill="white"/>
+          <rect x="32" y="24" width="48" height="68" rx="6" fill="#f0fdf4"/>
+          
+          <!-- Text Lines -->
+          <line x1="38" y1="36" x2="74" y2="36" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+          <line x1="38" y1="50" x2="68" y2="50" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+          <line x1="38" y1="64" x2="58" y2="64" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+          <line x1="38" y1="78" x2="52" y2="78" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+          
+          <!-- Magic Wand/Pencil -->
+          <rect x="70" y="55" width="36" height="10" rx="3" fill="#fbbf24" transform="rotate(45 70 55)"/>
+          <polygon points="62,82 68,88 56,100" fill="#fbbf24"/>
+          <rect x="88" y="38" width="12" height="12" rx="3" fill="#f472b6" transform="rotate(45 88 38)"/>
+          
+          <!-- Sparkles -->
+          <circle cx="100" cy="24" r="6" fill="#fbbf24"/>
+          <circle cx="112" cy="44" r="4" fill="#fbbf24" opacity="0.8"/>
+          <circle cx="106" cy="60" r="3" fill="#fbbf24" opacity="0.6"/>
+          
+          <!-- Star sparkle -->
+          <path d="M96 18L98 24L104 22L98 26L100 32L96 26L90 28L96 24L94 18L96 18Z" fill="white"/>
+          <path d="M108 36L109 40L113 39L109 41L110 45L108 41L104 42L108 40L107 36L108 36Z" fill="white" opacity="0.8"/>
+        </svg>`;
+
+        const canvases = {};
+
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            canvas.id = `canvas-${size}`;
+            canvases[size] = canvas;
+
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+
+            img.onload = () => {
+                ctx.drawImage(img, 0, 0, size, size);
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+
+            const box = document.createElement('div');
+            box.className = 'icon-box';
+            box.appendChild(canvas);
+            box.innerHTML += `<p>${size}x${size}</p>`;
+            document.getElementById('preview').appendChild(box);
+        }
+
+        function createMainPreview() {
+            const div = document.getElementById('mainPreview');
+            div.innerHTML = svgContent;
+        }
+
+        function downloadIcon(size) {
+            const canvas = canvases[size];
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadAll() {
+            sizes.forEach((size, i) => {
+                setTimeout(() => downloadIcon(size), i * 300);
+            });
+            // Also download icon.png (128)
+            setTimeout(() => {
+                const canvas = canvases[128];
+                const link = document.createElement('a');
+                link.download = 'icon.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }, sizes.length * 300);
+        }
+
+        // Generate all icons
+        createMainPreview();
+        sizes.forEach(createIcon);
+    </script>
+</body>
+</html>

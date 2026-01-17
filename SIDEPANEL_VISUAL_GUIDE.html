@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextGenie Sidebar - Visual Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.5em;
+            margin-bottom: 50px;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .comparison-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        .comparison-card.old h2 {
+            color: #dc3545;
+        }
+
+        .comparison-card.new h2 {
+            color: #28a745;
+        }
+
+        .browser-mockup {
+            background: #e8e8e8;
+            border-radius: 10px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .browser-bar {
+            background: #f0f0f0;
+            height: 40px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f57; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #28c840; }
+
+        .page-content {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 300px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .popup-overlay {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            border: 2px solid #667eea;
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .sidebar-mockup {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 35%;
+            background: white;
+            border-left: 2px solid #667eea;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+            background: #f8f9fa;
+            height: calc(100% - 80px);
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            background: #f8f9fa;
+            border: none;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        .feature-list {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .feature-list h2 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #28a745;
+        }
+
+        .feature h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .steps {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .steps h2 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .step {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            background: white;
+            color: #667eea;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 15px;
+        }
+
+        .step h3 {
+            display: inline-block;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            margin-left: 55px;
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ TextGenie Sidebar</h1>
+        <p class="subtitle">Your Extension Now Opens as a Professional Sidebar!</p>
+
+        <div class="comparison">
+            <div class="comparison-card old">
+                <h2>❌ Before: Small Popup</h2>
+                <div class="browser-mockup">
+                    <div class="browser-bar">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                    </div>
+                    <div class="page-content">
+                        <h3>Your Webpage</h3>
+                        <p>Content here...</p>
+                        <p>More content...</p>
+                    </div>
+                    <div class="popup-overlay">
+                        <div class="popup-header">✨ TextGenie</div>
+                        <div style="padding: 10px; font-size: 14px; color: #666;">
+                            <p>Small popup window</p>
+                            <p>Blocks your view</p>
+                            <p>Closes easily</p>
+                            <p>Limited space</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>Problems:</strong> Popup blocks content, closes when clicking outside, limited space
+                </div>
+            </div>
+
+            <div class="comparison-card new">
+                <h2>✅ After: Full Sidebar</h2>
+                <div class="browser-mockup">
+                    <div class="browser-bar">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                    </div>
+                    <div class="page-content" style="margin-right: 35%;">
+                        <h3>Your Webpage</h3>
+                        <p>Content visible...</p>
+                        <p>Not blocked...</p>
+                        <p>Browse freely...</p>
+                    </div>
+                    <div class="sidebar-mockup">
+                        <div class="sidebar-header">✨ TextGenie</div>
+                        <div class="tabs">
+                            <div class="tab active">📄 Summary</div>
+                            <div class="tab">💬 Chat</div>
+                            <div class="tab">🌐 Translate</div>
+                            <div class="tab">✍️ Write</div>
+                        </div>
+                        <div class="sidebar-content">
+                            <div style="font-size: 12px; color: #666; line-height: 1.6;">
+                                <p>✅ Full height sidebar</p>
+                                <p>✅ Stays open</p>
+                                <p>✅ More space</p>
+                                <p>✅ Professional</p>
+                                <p>✅ Like Sider!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="note" style="background: #d4edda; border-color: #28a745;">
+                    <strong style="color: #155724;">Benefits:</strong> Sidebar doesn't block content, stays open, full height, professional appearance
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-list">
+            <h2>✨ Sidebar Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>📍 Stays Open</h3>
+                    <p>Sidebar stays open while you browse different pages. No need to reopen!</p>
+                </div>
+                <div class="feature">
+                    <h3>📏 Full Height</h3>
+                    <p>Uses entire browser height for maximum content visibility.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Non-Blocking</h3>
+                    <p>Doesn't cover your webpage content. Both are visible at once!</p>
+                </div>
+                <div class="feature">
+                    <h3>↔️ Resizable</h3>
+                    <p>Drag the edge to make it wider or narrower as you prefer.</p>
+                </div>
+                <div class="feature">
+                    <h3>💼 Professional</h3>
+                    <p>Same UX as Sider, Copilot, and other modern AI extensions.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎨 Clean Design</h3>
+                    <p>Beautiful gradient header, organized tabs, smooth interactions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="steps">
+            <h2>🚀 How to Use Your New Sidebar</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <h3>Reload Extension</h3>
+                <p>Go to chrome://extensions/ → Find "TextGenie" → Click RELOAD 🔄</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <h3>Click Icon</h3>
+                <p>Click the TextGenie icon in your browser toolbar</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <h3>Sidebar Opens!</h3>
+                <p>Full-height sidebar opens on the RIGHT side of your browser window</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <h3>Use All Features</h3>
+                <p>Access Summary, Chat, Translate, and Write tabs in the sidebar</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <h3>Text Selection Still Works</h3>
+                <p>Select text on any page → Quick actions appear → Results open in sidebar!</p>
+            </div>
+
+            <div class="note" style="background: #d1ecf1; border-color: #17a2b8; margin-top: 30px;">
+                <strong style="color: #0c5460;">🎯 Pro Tip:</strong> The sidebar stays open while you browse! You can keep it pinned and use it across different tabs and websites. Just like Sider extension!
+            </div>
+        </div>
+    </div>
+</body>
+</html>

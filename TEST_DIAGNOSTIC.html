@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Assistant - Diagnostic Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .highlight-instruction {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ffc107;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 TextGenie - Diagnostic Test</h1>
+    <p>This page will help us figure out exactly what's wrong with your TextGenie extension.</p>
+
+    <!-- Test 1: Extension Loaded -->
+    <div class="test-section">
+        <h2>Test 1: Is Extension Loaded?</h2>
+        <button onclick="testExtensionLoaded()">Run Test</button>
+        <div id="test1-result" class="result"></div>
+    </div>
+
+    <!-- Test 2: API Key -->
+    <div class="test-section">
+        <h2>Test 2: Is API Key Configured?</h2>
+        <button onclick="testApiKey()">Run Test</button>
+        <div id="test2-result" class="result"></div>
+    </div>
+
+    <!-- Test 3: Service Worker -->
+    <div class="test-section">
+        <h2>Test 3: Is Service Worker Responding?</h2>
+        <button onclick="testServiceWorker()">Run Test</button>
+        <div id="test3-result" class="result"></div>
+    </div>
+
+    <!-- Test 4: Manual Message -->
+    <div class="test-section">
+        <h2>Test 4: Can We Send Messages?</h2>
+        <button onclick="testManualMessage()">Run Test</button>
+        <div id="test4-result" class="result"></div>
+    </div>
+
+    <!-- Test 5: Text Selection -->
+    <div class="test-section">
+        <h2>Test 5: Text Selection Popup</h2>
+        <div class="highlight-instruction">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Select the text below (click and drag)</li>
+                <li>A popup should appear</li>
+                <li>Tell me what happens</li>
+            </ol>
+        </div>
+        <p style="background: #e3f2fd; padding: 15px; border-radius: 8px; font-size: 16px; line-height: 1.6;">
+            This is a test paragraph for text selection. Please highlight this entire paragraph
+            to test if the AI popup appears. The popup should show up near your selection with
+            six action buttons. If you see it, that's great! If not, we need to investigate further.
+        </p>
+        <div id="test5-result" class="result"></div>
+    </div>
+
+    <!-- Test 6: Direct API Test -->
+    <div class="test-section">
+        <h2>Test 6: Direct API Call Test</h2>
+        <button onclick="testDirectAPI()">Run Test</button>
+        <div id="test6-result" class="result"></div>
+    </div>
+
+    <!-- Console Logs -->
+    <div class="test-section">
+        <h2>Console Information</h2>
+        <p>Open your browser console (Press F12) and look for:</p>
+        <ul>
+            <li>Any red error messages</li>
+            <li>Messages starting with 🚀, 💓, ✅</li>
+            <li>Any warnings or failed requests</li>
+        </ul>
+        <button onclick="logDiagnostics()">Log Full Diagnostics</button>
+    </div>
+
+    <script>
+        function showResult(testId, message, type = 'info') {
+            const resultDiv = document.getElementById(testId + '-result');
+            resultDiv.className = 'result ' + type;
+            resultDiv.textContent = message;
+        }
+
+        // Test 1: Extension Loaded
+        function testExtensionLoaded() {
+            showResult('test1', 'Testing...', 'info');
+            
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+                showResult('test1', 
+                    '✅ SUCCESS: Extension is loaded\n' +
+                    'Extension ID: ' + chrome.runtime.id,
+                    'success'
+                );
+            } else {
+                showResult('test1', 
+                    '❌ FAIL: Extension is not loaded or not accessible\n' +
+                    'Solution: Check if extension is enabled in chrome://extensions/',
+                    'error'
+                );
+            }
+        }
+
+        // Test 2: API Key
+        function testApiKey() {
+            showResult('test2', 'Checking...', 'info');
+            
+            try {
+                chrome.storage.sync.get(['geminiApiKey'], (result) => {
+                    if (chrome.runtime.lastError) {
+                        showResult('test2', 
+                            '❌ FAIL: Could not access storage\n' +
+                            'Error: ' + chrome.runtime.lastError.message,
+                            'error'
+                        );
+                        return;
+                    }
+                    
+                    if (result.geminiApiKey && result.geminiApiKey.length > 0) {
+                        showResult('test2', 
+                            '✅ SUCCESS: API Key is configured\n' +
+                            'Key length: ' + result.geminiApiKey.length + ' characters\n' +
+                            'First 10 chars: ' + result.geminiApiKey.substring(0, 10) + '...',
+                            'success'
+                        );
+                    } else {
+                        showResult('test2', 
+                            '❌ FAIL: API Key is NOT configured\n' +
+                            'Solution:\n' +
+                            '1. Right-click TextGenie extension icon\n' +
+                            '2. Click "Options"\n' +
+                            '3. Enter your GROQ API key\n' +
+                            '4. Click "Save settings"',
+                            'error'
+                        );
+                    }
+                });
+            } catch (error) {
+                showResult('test2', 
+                    '❌ FAIL: Error checking API key\n' +
+                    'Error: ' + error.message,
+                    'error'
+                );
+            }
+        }
+
+        // Test 3: Service Worker
+        function testServiceWorker() {
+            showResult('test3', 'Pinging service worker...', 'info');
+            
+            try {
+                chrome.runtime.sendMessage({ type: 'PING' }, (response) => {
+                    if (chrome.runtime.lastError) {
+                        showResult('test3', 
+                            '❌ FAIL: Service worker not responding\n' +
+                            'Error: ' + chrome.runtime.lastError.message + '\n\n' +
+                            'Solution:\n' +
+                            '1. Go to chrome://extensions/\n' +
+                            '2. Click "service worker" link\n' +
+                            '3. Check for errors\n' +
+                            '4. Try reloading the extension',
+                            'error'
+                        );
+                    } else if (response && response.awake) {
+                        showResult('test3', 
+                            '✅ SUCCESS: Service worker is awake and responding!\n' +
+                            'Response: ' + JSON.stringify(response, null, 2),
+                            'success'
+                        );
+                    } else {
+                        showResult('test3', 
+                            '⚠️ WARNING: Got response but unexpected format\n' +
+                            'Response: ' + JSON.stringify(response, null, 2),
+                            'error'
+                        );
+                    }
+                });
+            } catch (error) {
+                showResult('test3', 
+                    '❌ FAIL: Could not ping service worker\n' +
+                    'Error: ' + error.message,
+                    'error'
+                );
+            }
+        }
+
+        // Test 4: Manual Message
+        function testManualMessage() {
+            showResult('test4', 'Sending test message...', 'info');
+            
+            try {
+                chrome.runtime.sendMessage({
+                    type: 'AI_ACTION',
+                    action: 'summarize',
+                    text: 'This is a simple test message to check if the AI system is working correctly.'
+                }, (response) => {
+                    if (chrome.runtime.lastError) {
+                        showResult('test4', 
+                            '❌ FAIL: Message sending failed\n' +
+                            'Error: ' + chrome.runtime.lastError.message + '\n\n' +
+                            'This usually means:\n' +
+                            '- Service worker is not running\n' +
+                            '- Extension needs to be reloaded\n' +
+                            '- Message listener is not set up',
+                            'error'
+                        );
+                    } else if (!response) {
+                        showResult('test4', 
+                            '❌ FAIL: No response received\n' +
+                            'Service worker received message but didn\'t respond',
+                            'error'
+                        );
+                    } else if (response.success) {
+                        showResult('test4', 
+                            '✅ SUCCESS: Full communication working!\n' +
+                            'Result length: ' + response.result.length + ' characters\n\n' +
+                            'Result preview:\n' + response.result.substring(0, 200) + '...',
+                            'success'
+                        );
+                    } else {
+                        showResult('test4', 
+                            '❌ FAIL: Communication working but API failed\n' +
+                            'Error: ' + response.error + '\n\n' +
+                            'This usually means:\n' +
+                            '- API key is invalid\n' +
+                            '- API service is down\n' +
+                            '- Network issue',
+                            'error'
+                        );
+                    }
+                });
+            } catch (error) {
+                showResult('test4', 
+                    '❌ FAIL: Exception occurred\n' +
+                    'Error: ' + error.message,
+                    'error'
+                );
+            }
+        }
+
+        // Test 6: Direct API
+        function testDirectAPI() {
+            showResult('test6', 'Getting API key and testing...', 'info');
+            
+            chrome.storage.sync.get(['geminiApiKey'], async (result) => {
+                if (!result.geminiApiKey) {
+                    showResult('test6', 
+                        '❌ FAIL: No API key configured\n' +
+                        'Configure API key first (Test 2)',
+                        'error'
+                    );
+                    return;
+                }
+                
+                try {
+                    showResult('test6', 'Calling GROQ API directly...', 'info');
+                    
+                    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${result.geminiApiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: 'llama-3.1-8b-instant',
+                            messages: [{ role: 'user', content: 'Say hello in one word' }],
+                            max_tokens: 10
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        showResult('test6', 
+                            '❌ FAIL: API request failed\n' +
+                            'Status: ' + response.status + ' ' + response.statusText + '\n' +
+                            'Error: ' + errorText + '\n\n' +
+                            'Common causes:\n' +
+                            '- Invalid API key (401)\n' +
+                            '- Rate limit exceeded (429)\n' +
+                            '- Network issue',
+                            'error'
+                        );
+                    } else {
+                        const data = await response.json();
+                        showResult('test6', 
+                            '✅ SUCCESS: Direct API call works!\n' +
+                            'Response: ' + JSON.stringify(data.choices[0].message.content, null, 2) + '\n\n' +
+                            'This means:\n' +
+                            '- Your API key is valid\n' +
+                            '- GROQ service is working\n' +
+                            '- Network connection is fine\n\n' +
+                            'If this works but the popup doesn\'t, the issue is in the extension code.',
+                            'success'
+                        );
+                    }
+                } catch (error) {
+                    showResult('test6', 
+                        '❌ FAIL: Exception during API call\n' +
+                        'Error: ' + error.message + '\n\n' +
+                        'This usually means:\n' +
+                        '- Network connection issue\n' +
+                        '- CORS problem\n' +
+                        '- API endpoint unreachable',
+                        'error'
+                    );
+                }
+            });
+        }
+
+        // Log diagnostics
+        function logDiagnostics() {
+            console.log('=== TEXTGENIE DIAGNOSTICS ===');
+            console.log('Timestamp:', new Date().toISOString());
+            console.log('Extension ID:', chrome.runtime?.id || 'NOT AVAILABLE');
+            console.log('Chrome version:', navigator.userAgent);
+            
+            console.log('\n--- Storage Check ---');
+            chrome.storage.sync.get(null, (items) => {
+                console.log('All stored items:', items);
+            });
+            
+            console.log('\n--- Testing PING ---');
+            chrome.runtime.sendMessage({ type: 'PING' }, (response) => {
+                console.log('PING response:', response);
+                console.log('Last error:', chrome.runtime.lastError);
+            });
+            
+            console.log('\n--- Open service worker console ---');
+            console.log('Go to: chrome://extensions/');
+            console.log('Find "TextGenie"');
+            console.log('Click "service worker" link');
+            console.log('Check for errors there');
+            
+            alert('Diagnostics logged to console. Press F12 to view.');
+        }
+
+        // Auto-run Test 1 on load
+        window.addEventListener('load', () => {
+            testExtensionLoaded();
+        });
+
+        // Monitor text selection
+        document.addEventListener('mouseup', () => {
+            const selection = window.getSelection().toString();
+            if (selection.length > 10) {
+                setTimeout(() => {
+                    const popup = document.querySelector('.ai-assistant-popup');
+                    if (popup && popup.style.display !== 'none') {
+                        showResult('test5', 
+                            '✅ SUCCESS: Popup appeared!\n' +
+                            'Selected text length: ' + selection.length,
+                            'success'
+                        );
+                    } else {
+                        showResult('test5', 
+                            '❌ FAIL: Popup did not appear\n' +
+                            'Selected text length: ' + selection.length + '\n\n' +
+                            'Check console (F12) for:\n' +
+                            '- "Initializing AI Assistant" messages\n' +
+                            '- Any red errors\n' +
+                            '- Content script loaded?',
+                            'error'
+                        );
+                    }
+                }, 200);
+            }
+        });
+    </script>
+</body>
+</html>

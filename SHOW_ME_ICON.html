@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextGenie Icon Preview - How It Looks!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.8;
+        }
+
+        .main-showcase {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .main-showcase h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .size-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .size-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .icon-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark-bg {
+            background: #2d3748;
+        }
+
+        .label {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .context {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .context h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .context-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .context-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .context-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .browser-mockup {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 20px 0;
+        }
+
+        .browser-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .browser-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            color: #333;
+        }
+
+        .comparison {
+            max-width: 900px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .comp-card {
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .good-card {
+            background: #d4edda;
+            border: 3px solid #28a745;
+        }
+
+        .bad-card {
+            background: #f8d7da;
+            border: 3px solid #dc3545;
+        }
+
+        .comp-card h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .comp-card p {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>✨ TextGenie Icon</h1>
+        <p>Your New Professional Extension Icon</p>
+    </div>
+
+    <!-- MAIN SHOWCASE -->
+    <div class="main-showcase">
+        <h2>Here's Your Icon! 🎨</h2>
+        <div style="padding: 20px;">
+            <svg width="256" height="256" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="mainBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#mainBg)"/>
+                <g transform="translate(180, 256)">
+                    <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700" opacity="0.95"/>
+                    <circle cx="0" cy="0" r="12" fill="#fff"/>
+                </g>
+                <g transform="translate(360, 180)">
+                    <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700" opacity="0.85"/>
+                </g>
+                <g transform="translate(340, 340)">
+                    <path d="M 0,-15 L 3,-3 L 15,0 L 3,3 L 0,15 L -3,3 L -15,0 L -3,-3 Z" fill="#fff" opacity="0.9"/>
+                </g>
+                <g transform="translate(240, 256)">
+                    <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff" opacity="0.95"/>
+                    <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff" opacity="0.85"/>
+                    <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff" opacity="0.9"/>
+                </g>
+                <ellipse cx="256" cy="120" rx="180" ry="80" fill="#fff" opacity="0.1"/>
+            </svg>
+        </div>
+        <p style="color: #667eea; font-size: 1.2em; margin-top: 20px;">
+            <strong>✨ Magic sparkle + Text lines = TextGenie!</strong>
+        </p>
+    </div>
+
+    <!-- DIFFERENT SIZES -->
+    <div class="size-grid">
+        <div class="size-card">
+            <h3>Tiny (16×16)</h3>
+            <div class="label">Toolbar Icon</div>
+            <div class="icon-container">
+                <svg width="16" height="16" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="image-rendering: crisp-edges;">
+                    <defs>
+                        <linearGradient id="bg16" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#bg16)"/>
+                    <g transform="translate(180, 256)">
+                        <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700" opacity="0.95"/>
+                        <circle cx="0" cy="0" r="12" fill="#fff"/>
+                    </g>
+                    <g transform="translate(360, 180)">
+                        <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700" opacity="0.85"/>
+                    </g>
+                    <g transform="translate(240, 256)">
+                        <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff" opacity="0.95"/>
+                        <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff" opacity="0.85"/>
+                        <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff" opacity="0.9"/>
+                    </g>
+                </svg>
+            </div>
+            <p style="color: #666;">Still recognizable!</p>
+        </div>
+
+        <div class="size-card">
+            <h3>Small (32×32)</h3>
+            <div class="label">Retina Display</div>
+            <div class="icon-container">
+                <svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg32" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#bg32)"/>
+                    <g transform="translate(180, 256)">
+                        <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700" opacity="0.95"/>
+                        <circle cx="0" cy="0" r="12" fill="#fff"/>
+                    </g>
+                    <g transform="translate(360, 180)">
+                        <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700" opacity="0.85"/>
+                    </g>
+                    <g transform="translate(240, 256)">
+                        <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff" opacity="0.95"/>
+                        <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff" opacity="0.85"/>
+                        <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff" opacity="0.9"/>
+                    </g>
+                </svg>
+            </div>
+            <p style="color: #666;">Clear details</p>
+        </div>
+
+        <div class="size-card">
+            <h3>Medium (48×48)</h3>
+            <div class="label">Extension Page</div>
+            <div class="icon-container">
+                <svg width="48" height="48" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg48" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#bg48)"/>
+                    <g transform="translate(180, 256)">
+                        <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700" opacity="0.95"/>
+                        <circle cx="0" cy="0" r="12" fill="#fff"/>
+                    </g>
+                    <g transform="translate(360, 180)">
+                        <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700" opacity="0.85"/>
+                    </g>
+                    <g transform="translate(340, 340)">
+                        <path d="M 0,-15 L 3,-3 L 15,0 L 3,3 L 0,15 L -3,3 L -15,0 L -3,-3 Z" fill="#fff" opacity="0.9"/>
+                    </g>
+                    <g transform="translate(240, 256)">
+                        <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff" opacity="0.95"/>
+                        <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff" opacity="0.85"/>
+                        <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff" opacity="0.9"/>
+                    </g>
+                </svg>
+            </div>
+            <p style="color: #666;">Beautiful!</p>
+        </div>
+
+        <div class="size-card">
+            <h3>Large (128×128)</h3>
+            <div class="label">Web Store</div>
+            <div class="icon-container">
+                <svg width="128" height="128" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg128" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#bg128)"/>
+                    <g transform="translate(180, 256)">
+                        <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700" opacity="0.95"/>
+                        <circle cx="0" cy="0" r="12" fill="#fff"/>
+                    </g>
+                    <g transform="translate(360, 180)">
+                        <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700" opacity="0.85"/>
+                    </g>
+                    <g transform="translate(340, 340)">
+                        <path d="M 0,-15 L 3,-3 L 15,0 L 3,3 L 0,15 L -3,3 L -15,0 L -3,-3 Z" fill="#fff" opacity="0.9"/>
+                    </g>
+                    <g transform="translate(240, 256)">
+                        <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff" opacity="0.95"/>
+                        <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff" opacity="0.85"/>
+                        <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff" opacity="0.9"/>
+                    </g>
+                    <ellipse cx="256" cy="120" rx="180" ry="80" fill="#fff" opacity="0.1"/>
+                </svg>
+            </div>
+            <p style="color: #666;">Perfect quality!</p>
+        </div>
+    </div>
+
+    <!-- HOW IT LOOKS IN CONTEXT -->
+    <div class="context">
+        <h2>How It Looks in Chrome 🌐</h2>
+        <div class="context-grid">
+            <div class="context-item">
+                <h3>🔧 In Your Toolbar</h3>
+                <div class="browser-mockup">
+                    <div class="browser-bar">
+                        <div style="flex: 1;"></div>
+                        <div class="browser-icon">
+                            <svg width="16" height="16" viewBox="0 0 512 512">
+                                <defs>
+                                    <linearGradient id="toolbar1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="512" height="512" rx="110" fill="url(#toolbar1)"/>
+                                <g transform="translate(180, 256)">
+                                    <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700"/>
+                                    <circle cx="0" cy="0" r="12" fill="#fff"/>
+                                </g>
+                                <g transform="translate(240, 256)">
+                                    <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff"/>
+                                    <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff"/>
+                                    <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff"/>
+                                </g>
+                            </svg>
+                            TextGenie
+                        </div>
+                    </div>
+                </div>
+                <p>Clean & professional in the browser toolbar!</p>
+            </div>
+
+            <div class="context-item">
+                <h3>📦 On Extension Page</h3>
+                <div class="browser-mockup">
+                    <div style="padding: 20px; text-align: center;">
+                        <svg width="64" height="64" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="page1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="110" fill="url(#page1)"/>
+                            <g transform="translate(180, 256)">
+                                <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700"/>
+                                <circle cx="0" cy="0" r="12" fill="#fff"/>
+                            </g>
+                            <g transform="translate(360, 180)">
+                                <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700"/>
+                            </g>
+                            <g transform="translate(240, 256)">
+                                <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff"/>
+                                <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff"/>
+                                <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff"/>
+                            </g>
+                        </svg>
+                        <div style="margin-top: 10px; color: #333; font-weight: bold;">TextGenie</div>
+                    </div>
+                </div>
+                <p>Stands out on chrome://extensions/ page!</p>
+            </div>
+
+            <div class="context-item">
+                <h3>🌟 Web Store Ready</h3>
+                <div class="browser-mockup">
+                    <div style="padding: 15px; text-align: center;">
+                        <svg width="96" height="96" viewBox="0 0 512 512">
+                            <defs>
+                                <linearGradient id="store1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="512" height="512" rx="110" fill="url(#store1)"/>
+                            <g transform="translate(180, 256)">
+                                <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700"/>
+                                <circle cx="0" cy="0" r="12" fill="#fff"/>
+                            </g>
+                            <g transform="translate(360, 180)">
+                                <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700"/>
+                            </g>
+                            <g transform="translate(340, 340)">
+                                <path d="M 0,-15 L 3,-3 L 15,0 L 3,3 L 0,15 L -3,3 L -15,0 L -3,-3 Z" fill="#fff"/>
+                            </g>
+                            <g transform="translate(240, 256)">
+                                <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff"/>
+                                <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff"/>
+                                <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff"/>
+                            </g>
+                            <ellipse cx="256" cy="120" rx="180" ry="80" fill="#fff" opacity="0.1"/>
+                        </svg>
+                    </div>
+                </div>
+                <p>Professional look for Chrome Web Store!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARISON -->
+    <div class="comparison">
+        <div class="comp-card good-card">
+            <h3>✅ TextGenie Icon</h3>
+            <svg width="150" height="150" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="goodIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="110" fill="url(#goodIcon)"/>
+                <g transform="translate(180, 256)">
+                    <path d="M 0,-60 L 8,-8 L 60,0 L 8,8 L 0,60 L -8,8 L -60,0 L -8,-8 Z" fill="#ffd700"/>
+                    <circle cx="0" cy="0" r="12" fill="#fff"/>
+                </g>
+                <g transform="translate(360, 180)">
+                    <path d="M 0,-25 L 4,-4 L 25,0 L 4,4 L 0,25 L -4,4 L -25,0 L -4,-4 Z" fill="#ffd700"/>
+                </g>
+                <g transform="translate(240, 256)">
+                    <rect x="0" y="-35" width="140" height="14" rx="7" fill="#fff"/>
+                    <rect x="0" y="-10" width="110" height="14" rx="7" fill="#fff"/>
+                    <rect x="0" y="15" width="130" height="14" rx="7" fill="#fff"/>
+                </g>
+            </svg>
+            <p><strong>Professional, Unique, Memorable</strong></p>
+            <p style="margin-top: 10px;">✨ Clearly shows "magic text"</p>
+        </div>
+
+        <div class="comp-card bad-card">
+            <h3>❌ Generic AI Icon</h3>
+            <div style="width: 150px; height: 150px; margin: 0 auto; background: linear-gradient(135deg, #ff6b6b, #feca57); border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 80px;">
+                🤖
+            </div>
+            <p><strong>Generic, Boring, Forgettable</strong></p>
+            <p style="margin-top: 10px;">👎 Looks AI-generated</p>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div style="max-width: 800px; margin: 60px auto; background: white; padding: 60px; border-radius: 30px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+        <h2 style="color: #667eea; font-size: 2.5em; margin-bottom: 20px;">Love It? ❤️</h2>
+        <p style="font-size: 1.3em; color: #666; margin-bottom: 30px;">
+            Generate all sizes in one click!
+        </p>
+        <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+            <div style="font-size: 1.5em; margin-bottom: 15px;">📁 Open this file:</div>
+            <div style="font-size: 1.8em; color: #667eea; font-weight: bold; font-family: monospace;">
+                QUICK_ICON_GENERATOR.html
+            </div>
+        </div>
+        <div style="font-size: 1.2em; color: #666; line-height: 1.8;">
+            Click the big button → Download all 6 icons → Move to icons/ folder → Reload extension → Done! ✨
+        </div>
+    </div>
+
+    <div style="text-align: center; color: white; padding: 40px; font-size: 1.2em;">
+        <p>Made with ✨ for TextGenie</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Your magical text companion</p>
+    </div>
+</body>
+</html>
